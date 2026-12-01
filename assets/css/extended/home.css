@@ -1,0 +1,76 @@
+/* Home page layout (see layouts/partials/index_profile.html). */
+.profile .profile_inner {
+    max-width: 720px;
+    padding: var(--gap) 0;
+}
+
+.profile-role {
+    color: var(--secondary);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.profile-subtitle {
+    max-width: 560px;
+    line-height: 1.6;
+}
+
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform 0.1s, border-color 0.1s;
+}
+
+.project-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.project-card-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.project-card-tagline {
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.4;
+}
+
+.project-card-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--secondary);
+}
+
+.project-card-stack {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.profile .buttons {
+    margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+    .project-cards {
+        grid-template-columns: 1fr;
+    }
+}

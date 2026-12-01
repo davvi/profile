@@ -1,6 +1,7 @@
 pagination:
   pagerSize: 5
 theme: PaperMod
+title: Davit Sargisyan
 
 menu:
   main:
@@ -8,6 +9,14 @@ menu:
       name: Home
       url: /
       weight: 10
+    - identifier: projects
+      name: Projects
+      url: /projects/
+      weight: 20
+    - identifier: career
+      name: CV
+      url: /career/
+      weight: 30
 baseURL: "https://davvi.io/" # if your site is in 'https', then make sure your base url isn't written using 'http' otherwise your sitemap would contain http (as opposeed to https) URLs. This would affect Google indexing of your URLs.
 
 
@@ -24,9 +33,9 @@ minify:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  description: "Modern technologies inside out, from the perspective of a software engineer."
-  keywords: [Blog, Portfolio, Business]
-  author: Sargisyan Davit
+  description: "Davit Sargisyan: software engineer. Backend systems, infrastructure automation, and products built end to end with AI agents."
+  keywords: [Software Engineer, Backend, Go, Java, DevOps, AI agents, Portfolio]
+  author: Davit Sargisyan
   DateFormat: "January 2, 2006"
   defaultTheme: auto # dark, light
   disableThemeToggle: false
@@ -64,30 +73,38 @@ params:
   # profile-mode
   profileMode:
     enabled: true # needs to be explicitly set
-    subtitle: "Engineer driven by curiosity about data, systems, and self-improvement, focused on building simple, reliable solutions and continuously refining both code and mindset."
+    role: "Lead Software Engineer"
+    subtitle: "Software engineer with 10 years in backend systems and infrastructure. I design, build and ship whole products on my own, and I help teams work effectively with AI coding agents."
     imageUrl: avatar.png
     imageWidth: 120
     imageHeight: 120
     imageTitle: Davvi
     buttons:
-      - name: Blog & Podcast
-        url: https://codemech.dev
-      - name: Projects
-        url: /projects
-      - name: Career
+      - name: Read my CV
         url: /career
+      - name: All projects
+        url: /projects
+
+  # Cards on the home page (layouts/partials/index_profile.html)
+  featuredProjects:
+    - name: OpenPlan
+      tagline: "Floor-plan CAD in the browser, with an AI drafting assistant"
+      text: "A tool I needed and could not find, now used daily. I wrote the CAD engine, the Claude-powered drafting agent, the backend and the infrastructure it runs on."
+      stack: "TypeScript · React · PostgreSQL · Kubernetes · Anthropic API"
+      url: /projects/#openplan
+    - name: Aurelo
+      tagline: "A safe way to hand engineering work to AI agents"
+      text: "Agents work in isolated sandboxes and every outward action waits for my approval. Built in Go, with a security test suite that plays the attacker."
+      stack: "Go · PostgreSQL · React · Docker · Kubernetes · MCP"
+      url: /projects/#aurelo
 
   socialIcons:
     - name: email
-      url: "mailto:hi@davvi.io"
+      url: "mailto:contact@davvi.io"
     - name: github
       url: "https://github.com/davvi"
     - name: linkedin
       url: "https://www.linkedin.com/in/dsargisyan/"
-    - name: youtube
-      url: "https://www.youtube.com/@CodeMechanics"
-    - name: instagram
-      url: "https://www.instagram.com/dsargisyan/"
 
   analytics:
     google:

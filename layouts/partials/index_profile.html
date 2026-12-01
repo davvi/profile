@@ -1,0 +1,39 @@
+{{- /* Home page: photo, positioning line, featured project cards, CV button.
+       Overrides the PaperMod partial of the same name. */ -}}
+<div class="profile">
+    {{- with site.Params.profileMode }}
+    <div class="profile_inner">
+        {{- if .imageUrl }}
+        <img draggable="false" src="{{ .imageUrl | absURL }}" alt="{{ .imageTitle | default "profile image" }}"
+            height="{{ .imageHeight | default 120 }}" width="{{ .imageWidth | default 120 }}" />
+        {{- end }}
+        <h1>{{ .title | default site.Title | markdownify }}</h1>
+        {{- with .role }}<p class="profile-role">{{ . }}</p>{{ end }}
+        <p class="profile-subtitle">{{ .subtitle | markdownify }}</p>
+        {{- partial "social_icons.html" -}}
+
+        {{- with site.Params.featuredProjects }}
+        <div class="project-cards">
+            {{- range . }}
+            <a class="project-card" href="{{ .url | relURL }}">
+                <span class="project-card-name">{{ .name }}</span>
+                <span class="project-card-tagline">{{ .tagline }}</span>
+                <span class="project-card-text">{{ .text }}</span>
+                <span class="project-card-stack">{{ .stack }}</span>
+            </a>
+            {{- end }}
+        </div>
+        {{- end }}
+
+        {{- with .buttons }}
+        <div class="buttons">
+            {{- range . }}
+            <a class="button" href="{{ trim .url " " }}" rel="noopener" title="{{ .name }}">
+                <span class="button-inner">{{ .name }}</span>
+            </a>
+            {{- end }}
+        </div>
+        {{- end }}
+    </div>
+    {{- end }}
+</div>

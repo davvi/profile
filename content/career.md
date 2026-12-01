@@ -1,5 +1,5 @@
 ---
-title: "Senior Java & Go Developer | DevOps Engineer"
+title: "Lead Software Engineer: Backend, Data Platforms, AI-Assisted Delivery"
 draft: false
 ---
 
@@ -7,31 +7,53 @@ draft: false
 
 ---
 
-**Contact Information:**
-- **Name:** Sargisyan Davit
-- **Email:** hi@davvi.io
-- **Location:** Abu Dhabi, UAE
-- **LinkedIn:** [linkedin.com/in/dsargisyan](https://www.linkedin.com/in/dsargisyan/)
-- **GitHub:** [github.com/davvi](https://github.com/davvi)
+- **Name:** Davit Sargisyan
+- **Email:** contact@davvi.io
+- **Location:** Abu Dhabi, UAE. Open to roles in the UAE, Armenia, or remote.
 - **Website:** [davvi.io](https://davvi.io)
+- **GitHub:** [github.com/davvi](https://github.com/davvi)
+- **LinkedIn:** [linkedin.com/in/dsargisyan](https://www.linkedin.com/in/dsargisyan/)
 
 ---
 
 ## Profile
 
-Innovative Senior Java & Go Developer with 10+ years of experience in high-load distributed systems, secure cloud-native applications, and DevOps automation. Proven track record in designing and delivering mission-critical solutions in governmental security, telecommunications, fintech, and e-commerce. Skilled in leading teams, optimizing architectures, and ensuring compliance with strict security standards.
+Software engineer with 10+ years in backend systems and infrastructure, the last seven leading a team that builds a data analysis and intelligence platform working on petabytes of data. Alongside that job I design, build and run my own products end to end: the data model, the backend, the interface, the infrastructure and the deployment pipeline. I work with AI coding agents every day and have built a system for running them safely on real projects. Comfortable both leading people and writing the code.
 
 ---
 
-## Core Competencies
+## Core Skills
 
-- **Programming:** Java, Go, Spring Boot, REST, Microservices, Quarkus, Micronaut
-- **Cloud & DevOps:** AWS, Kubernetes, k3s, Docker, Helm, GitLab CI/CD, GitHub Actions, Jenkins, Linux, Ansible, Terraform
-- **Databases:** SQL, NoSQL, PostgreSQL, MongoDB, Redis, Elasticsearch, Oracle
-- **Security:** Encryption protocols, OAuth2, OpenID Connect, Keycloak, secure architecture design, compliance standards
-- **Tools & Methods:** Jira, Confluence, Agile/Scrum, Prometheus, Grafana
-- **Domains:** Governmental Security, Telecommunications, Fintech, E-commerce
-- **Languages:** Russian (native), Armenian (native), English (upper-intermediate)
+- **Languages:** Java, Go, TypeScript, SQL
+- **Backend:** Spring Boot, microservices, REST and OpenAPI, gRPC/ConnectRPC, event-driven and job-queue systems
+- **Data:** Elasticsearch, ClickHouse, Oracle, PostgreSQL, large data pipelines
+- **Infrastructure:** Kubernetes (k3s), Docker, Terraform, AWS, Linux, GitHub Actions, GitLab CI, Jenkins
+- **Security and identity:** Keycloak, OAuth2 and OpenID Connect, secrets management, sandboxing
+- **AI engineering:** Claude Code, Anthropic API, tool use and MCP, agent orchestration, approval and review workflows
+- **Leadership:** team lead for 6 engineers, hiring and interviewing, code review, architecture
+- **Spoken languages:** Russian (native), Armenian (native), English (upper-intermediate)
+
+---
+
+## Independent Products
+
+*2026 – Present, built alone alongside a full-time role. Details on the [projects page](/projects).*
+
+### OpenPlan — [openplan.am](https://openplan.am)
+A 2D floor-plan CAD tool that runs in the browser, with an AI drafting assistant. Started from a tool I needed and could not find; people now use it daily.
+
+- Wrote the CAD engine in TypeScript: wall joins, openings, room detection, snapping, automatic dimensions and undo.
+- Built "Draft with Claude", an agent that reads the plan and draws on it through about 25 tools. Each change is a proposal the user accepts or discards.
+- Built a PDF-to-plan import that extracts vector geometry, has the model redraw it, and cleans the result deterministically.
+- Run the whole service: API, PostgreSQL, sign-in, per-user key storage, usage metering, Kubernetes deployment and Terraform-managed AWS.
+
+### Aurelo
+My own system for handing engineering work to AI agents and reviewing what they do. I use it daily to automate development across my projects.
+
+- Agents run in Docker sandboxes with no direct network route. Every outward action (network, credentials, git push) waits for my approval.
+- Wrote a security test suite in which a scripted hijacked agent attacks the real server and runner.
+- Go backend generated from a single OpenAPI specification, PostgreSQL for data, jobs and live updates, React front end.
+- Developed with a repeatable multi-agent process: a written plan per phase, parallel agents in separate git worktrees, a merge step, and a full quality gate before release.
 
 ---
 
@@ -39,48 +61,45 @@ Innovative Senior Java & Go Developer with 10+ years of experience in high-load 
 
 ### Lead Java Developer
 **Ascalon, Abu Dhabi** | *Feb 2020 – Present*
-- Designed and implemented a digital forensics system with advanced encryption and containerized microservices (Java, Docker), ensuring compliance with governmental security standards.
-- Delivered 15+ microservices with REST APIs, reducing latency by 30% and improving interoperability.
-- Introduced SOLID principles and structured code reviews, cutting code-related incidents by 40%.
-- Boosted system uptime by 25% via Linux resource optimization and high-availability strategies.
-- Authored technical documentation, reducing onboarding time by 20%.
+
+Data analysis and data intelligence platform. Most details are confidential.
+
+- Lead a team of 6 engineers; take part in hiring and run technical interviews.
+- Design and build backend services in Java for a platform of tens of services.
+- Build and operate data pipelines and analysis over petabytes of data.
+- Work in depth with Elasticsearch, ClickHouse and Oracle for search and analytics at that scale.
 
 ### Lead Java Developer & DevOps Engineer
 **Menu Group UK LTD, Yerevan** | *Aug 2018 – Feb 2020*
-- Architected a high-load dispatching system, managing full development and deployment lifecycle.
-- Built a GitLab CI/CD pipeline with automated testing, cutting deployment times by 50% and increasing coverage by 35%.
+
+Food-delivery company operating in 3 countries and tens of cities.
+
+- Designed the dispatching system that assigned thousands of orders a day in each country.
+- Owned its full lifecycle, from architecture to deployment, within a team of 20.
+- Built the GitLab CI/CD pipeline with automated tests that the team released through.
 
 ### Senior Java Developer
 **LLC Vocalize, Moscow** | *Jul 2017 – Aug 2018*
-- Created an AI-powered virtual call center using Avaya VoIP gateway, boosting call automation efficiency.
-- Led a 6-engineer agile team, improving delivery timelines and team productivity.
 
-### Middle Java Developer & DevOps
-**T-Solutions, Yerevan** | *Dec 2016 – Aug 2017*
-- Developed and deployed AWS-hosted telecom apps capable of handling high data volumes with low latency.
-- Configured Asterisk VoIP gateway, enhancing call throughput for high-traffic environments.
+- Built an automated IVR (voice menu) product for personal and business use on an Avaya VoIP gateway.
+- Integrated it with external applications, including a personal assistant on the phone.
+- Built an outbound calling system that collected statistical survey data.
+- Led a team of 6 engineers.
+
+### Java Developer & DevOps
+**T-Solutions, Yerevan** | *Dec 2016 – Jul 2017*
+
+- Developed telecom applications hosted on AWS.
+- Configured and operated an Asterisk VoIP gateway.
 
 ### Senior System Administrator
-**Beeline Armenia, Yerevan** | *Jul 2015 – Jan 2017*
-- Managed Switch Control systems, Oracle databases, and CRM, increasing reliability and performance.
+**Beeline Armenia, Yerevan** | *Jul 2015 – Dec 2016*
 
-### Rewriter / SMM Specialist / Editor
-**Naked-Science Magazine, Yerevan** | *Aug 2012 – Feb 2015*
-- Led a science column, grew online readership, and boosted social media engagement.
+- Administered switch control systems, Oracle databases and the CRM for a mobile operator.
 
 ---
 
 ## Education
 
 **B.Sc. in Computer Science**
-*National University of Architecture and Construction, Yerevan* | *Graduated: 2016*
-
----
-
-## Notable Projects
-
-### QResto
-Multi-tenant B2B menu/payment platform for restaurants, coffee shops, and vending machines. Built using Go, Kubernetes, and cloud-native architecture with flexible CMS and secure payment integration.
-
-### AI Call Automation Platform
-Telecom solution integrating NLP and VoIP, automating thousands of daily calls with high accuracy.
+*National University of Architecture and Construction, Yerevan* | *2016*
