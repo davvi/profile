@@ -45,3 +45,21 @@ Aurelo is also my answer to the question of how one engineer delivers a large sy
 **Stack:** Go, PostgreSQL, React, TypeScript, OpenAPI, ConnectRPC, MCP, Docker, Kubernetes (k3s), Keycloak, Infisical, Terraform, AWS, GitHub Actions.
 
 **Scale of the work:** about 280,000 lines of Go and 76,000 lines of TypeScript, of which roughly 83,000 lines are Go tests, across 52 planned phases. Started in November 2026.
+
+## GoChess
+
+**Chess you play over SSH, with a pixel-art board in the terminal.** [gochess.arche.am](https://gochess.arche.am)
+
+Run `ssh gochess.arche.am`, pick a nickname and play: against Stockfish, against a friend with a five-letter room code, or against whoever is waiting in the queue. There is nothing to install and no password, because your SSH key is your account. I built it to see how far a terminal can be pushed as a game interface.
+
+**What I built**
+
+- **A terminal renderer for pixel art.** Every character cell is two square pixels, drawn with half-block characters in 24-bit colour. Pieces are hand-drawn sprites in three sizes and four themes, with sliding move animation and a fallback to Unicode pieces on small or colourless terminals.
+- **Accounts without passwords.** The identity is the key the SSH client proves it holds. One account can link up to ten keys with one-time codes, and guests can play without a key.
+- **A match server.** Private rooms, a public lobby, a quick-match queue per time control, spectators, server-side clocks, Elo ratings, rematches, and a seat that is held for a minute when a connection drops.
+- **Stockfish behind a process pool.** Eight difficulty levels, hints and takebacks, and a post-game review that marks inaccuracies, mistakes and blunders with an evaluation bar.
+- **SSH on port 22 next to everything else.** The game runs on my Kubernetes cluster with a public address of its own, so players type no port and the server's admin SSH stays separate.
+
+**Stack:** Go, Bubble Tea, Lip Gloss, Wish (SSH), SQLite, Stockfish, Docker, Kubernetes (k3s), Terraform, GitHub Actions.
+
+**Scale of the work:** about 20,000 lines of Go and 15,000 lines of tests, including an end-to-end test that plays a game between two real SSH clients. Started in December 2026.
