@@ -1,43 +1,75 @@
 ---
-title: "Lead Software Engineer: Backend, Data Platforms, AI-Assisted Delivery"
+title: "Lead / Staff Software Engineer: Backend, Data Platforms, AI Engineering"
+description: "CV of Davit Sargisyan, lead software engineer: Java and Go backends, petabyte-scale data platforms, Kubernetes infrastructure, and products built end to end with AI agents."
 draft: false
 ---
 
-{{< print-button >}}
-
----
-
-- **Name:** Davit Sargisyan
-- **Email:** contact@davvi.io
-- **Location:** Abu Dhabi, UAE. Open to roles in the UAE, Armenia, or remote.
-- **Website:** [davvi.io](https://davvi.io)
-- **GitHub:** [github.com/davvi](https://github.com/davvi)
-- **LinkedIn:** [linkedin.com/in/dsargisyan](https://www.linkedin.com/in/dsargisyan/)
-
----
+{{< cv-header
+    name="Davit Sargisyan"
+    role="Lead / Staff Software Engineer: Backend, Data Platforms, AI Engineering"
+    location="Abu Dhabi, UAE"
+    email="contact@davvi.io"
+    website="davvi.io"
+    linkedin="linkedin.com/in/dsargisyan"
+    github="github.com/davvi"
+    note="Open to roles in the UAE, Armenia, or remote." >}}
 
 ## Profile
 
-Software engineer with 10+ years in backend systems and infrastructure, the last seven leading a team that builds a data analysis and intelligence platform working on petabytes of data. Alongside that job I design, build and run my own products end to end: the data model, the backend, the interface, the infrastructure and the deployment pipeline. I work with AI coding agents every day and have built a system for running them safely on real projects. Comfortable both leading people and writing the code.
-
----
+Lead software engineer with 10+ years in backend systems and infrastructure. For the last seven years I have led a team of 6 on a data analysis and intelligence platform that does heavy processing over petabytes of data, where I work hands-on on the core framework, its performance and its security. Outside that role I designed, built and now run two products of my own, from the data model to the deployment pipeline, including a system for running AI coding agents safely on real projects.
 
 ## Core Skills
 
 - **Languages:** Java, Go, TypeScript, SQL
-- **Backend:** Spring Boot, microservices, REST and OpenAPI, gRPC/ConnectRPC, event-driven and job-queue systems
-- **Data:** Elasticsearch, ClickHouse, Oracle, PostgreSQL, large data pipelines
+- **Backend:** Spring Boot, microservices, gRPC/ConnectRPC, REST and OpenAPI, RabbitMQ, service discovery, event-driven and job-queue systems
+- **Data:** Elasticsearch, ClickHouse, Oracle, PostgreSQL, Valkey, clustered deployments, large data pipelines
 - **Infrastructure:** Kubernetes (k3s), Docker, Terraform, AWS, Linux, GitHub Actions, GitLab CI, Jenkins
 - **Security and identity:** Keycloak, OAuth2 and OpenID Connect, secrets management, sandboxing
 - **AI engineering:** Claude Code, Anthropic API, tool use and MCP, agent orchestration, approval and review workflows
-- **Leadership:** team lead for 6 engineers, hiring and interviewing, code review, architecture
+- **Leadership:** leading a team of 6, hiring and technical interviews, architecture, code review
 - **Spoken languages:** Russian (native), Armenian (native), English (upper-intermediate)
 
----
+## Professional Experience
+
+### Lead Java Developer
+**Ascalon, Abu Dhabi** | *Feb 2020 – Present*
+
+Data analysis and data intelligence platform that does heavy processing over petabytes of data. Most details are confidential.
+
+- Lead a team of 6 engineers: architecture, code review, hiring and technical interviews.
+- Build the platform's core framework, the layer that handles communication between services, service discovery, authentication and data processing.
+- Focus on performance optimisation and security of that framework and of the processing that runs on it.
+- Run everything clustered: Elasticsearch, ClickHouse, Oracle, RabbitMQ, Valkey and Keycloak, with services talking over gRPC.
+
+*Java, Spring Boot, gRPC, RabbitMQ, Keycloak, Elasticsearch, ClickHouse, Oracle, Valkey*
+
+### Lead Java Developer & DevOps Engineer
+**Menu Group UK LTD, Yerevan** | *Aug 2018 – Feb 2020*
+
+Food-delivery company operating in 3 countries and tens of cities.
+
+- Designed the dispatching system that assigned thousands of orders a day in each country, and owned it from architecture to deployment within a team of 20.
+- Built the GitLab CI/CD pipeline, with automated tests, that the whole team released through.
+
+### Senior Java Developer
+**LLC Vocalize, Moscow** | *Jul 2017 – Aug 2018*
+
+- Led a team of 6 engineers building an automated IVR (voice menu) product on an Avaya VoIP gateway, for personal and business use.
+- Integrated it with external applications, including a personal assistant on the phone, and built an outbound calling system that collected statistical survey data.
+
+### Java Developer & DevOps
+**T-Solutions, Yerevan** | *Dec 2016 – Jul 2017*
+
+- Developed telecom applications hosted on AWS; configured and operated an Asterisk VoIP gateway.
+
+### Senior System Administrator
+**Beeline Armenia, Yerevan** | *Jul 2015 – Dec 2016*
+
+- Administered switch control systems, Oracle databases and the CRM for a mobile operator.
 
 ## Independent Products
 
-*2026 – Present, built alone alongside a full-time role. Details on the [projects page](/projects).*
+*2026 – Present. Designed, built and run alone, alongside a full-time role. Details on the [projects page](https://davvi.io/projects/).*
 
 ### OpenPlan — [openplan.am](https://openplan.am)
 A 2D floor-plan CAD tool that runs in the browser, with an AI drafting assistant. Started from a tool I needed and could not find; people now use it daily.
@@ -47,59 +79,18 @@ A 2D floor-plan CAD tool that runs in the browser, with an AI drafting assistant
 - Built a PDF-to-plan import that extracts vector geometry, has the model redraw it, and cleans the result deterministically.
 - Run the whole service: API, PostgreSQL, sign-in, per-user key storage, usage metering, Kubernetes deployment and Terraform-managed AWS.
 
-### Aurelo
-My own system for handing engineering work to AI agents and reviewing what they do. I use it daily to automate development across my projects.
+*TypeScript, React, Fastify, PostgreSQL, Keycloak, Anthropic API, Kubernetes, Terraform, AWS, GitHub Actions*
+
+### Aurelo — [aurelo.arche.am](https://aurelo.arche.am)
+A self-hosted system for handing engineering work to AI agents and reviewing what they do. I use it daily to automate development across my projects.
 
 - Agents run in Docker sandboxes with no direct network route. Every outward action (network, credentials, git push) waits for my approval.
 - Wrote a security test suite in which a scripted hijacked agent attacks the real server and runner.
 - Go backend generated from a single OpenAPI specification, PostgreSQL for data, jobs and live updates, React front end.
 - Developed with a repeatable multi-agent process: a written plan per phase, parallel agents in separate git worktrees, a merge step, and a full quality gate before release.
 
----
-
-## Professional Experience
-
-### Lead Java Developer
-**Ascalon, Abu Dhabi** | *Feb 2020 – Present*
-
-Data analysis and data intelligence platform. Most details are confidential.
-
-- Lead a team of 6 engineers; take part in hiring and run technical interviews.
-- Design and build backend services in Java for a platform of tens of services.
-- Build and operate data pipelines and analysis over petabytes of data.
-- Work in depth with Elasticsearch, ClickHouse and Oracle for search and analytics at that scale.
-
-### Lead Java Developer & DevOps Engineer
-**Menu Group UK LTD, Yerevan** | *Aug 2018 – Feb 2020*
-
-Food-delivery company operating in 3 countries and tens of cities.
-
-- Designed the dispatching system that assigned thousands of orders a day in each country.
-- Owned its full lifecycle, from architecture to deployment, within a team of 20.
-- Built the GitLab CI/CD pipeline with automated tests that the team released through.
-
-### Senior Java Developer
-**LLC Vocalize, Moscow** | *Jul 2017 – Aug 2018*
-
-- Built an automated IVR (voice menu) product for personal and business use on an Avaya VoIP gateway.
-- Integrated it with external applications, including a personal assistant on the phone.
-- Built an outbound calling system that collected statistical survey data.
-- Led a team of 6 engineers.
-
-### Java Developer & DevOps
-**T-Solutions, Yerevan** | *Dec 2016 – Jul 2017*
-
-- Developed telecom applications hosted on AWS.
-- Configured and operated an Asterisk VoIP gateway.
-
-### Senior System Administrator
-**Beeline Armenia, Yerevan** | *Jul 2015 – Dec 2016*
-
-- Administered switch control systems, Oracle databases and the CRM for a mobile operator.
-
----
+*Go, PostgreSQL, React, TypeScript, OpenAPI, ConnectRPC, MCP, Docker, Kubernetes (k3s), Terraform, AWS*
 
 ## Education
 
-**B.Sc. in Computer Science**
-*National University of Architecture and Construction, Yerevan* | *2016*
+**B.Sc. in Computer Science**, National University of Architecture and Construction, Yerevan, 2016

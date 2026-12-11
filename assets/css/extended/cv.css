@@ -1,0 +1,159 @@
+/* CV page (content/career.md, layouts/shortcodes/cv-header.html). */
+.cv-name,
+.cv-role {
+    display: none;
+}
+
+.post-content .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    margin: 0 0 6px;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+}
+
+.post-content .cv-contact li {
+    margin: 0;
+}
+
+.post-content .cv-note {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: var(--secondary);
+}
+
+.cv-print {
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--code-bg);
+    color: var(--primary);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cv-print:hover {
+    opacity: 0.7;
+}
+
+/* Print: a two-page A4 CV, black on white whatever theme is active. */
+@page {
+    size: A4;
+    margin: 13mm 15mm;
+}
+
+@media print {
+    :root,
+    :root[data-theme="dark"],
+    body,
+    body.dark {
+        --theme: #fff;
+        --entry: #fff;
+        --primary: #111;
+        --secondary: #444;
+        --tertiary: #ccc;
+        --content: #111;
+        --code-bg: #fff;
+        --border: #bbb;
+    }
+
+    .header,
+    .footer,
+    .post-header,
+    .post-footer,
+    .top-link,
+    .cv-print,
+    .post-content hr {
+        display: none !important;
+    }
+
+    html,
+    body {
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    .main {
+        max-width: none;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .post-content {
+        margin: 0;
+        font-size: 10pt;
+        line-height: 1.38;
+        color: #111;
+    }
+
+    .cv-name {
+        display: block;
+        margin: 0;
+        font-size: 22pt;
+        font-weight: 700;
+        line-height: 1.15;
+    }
+
+    .cv-role {
+        display: block;
+        margin: 1pt 0 5pt;
+        font-size: 11.5pt;
+        font-weight: 500;
+        color: #444;
+    }
+
+    .post-content .cv-contact,
+    .post-content .cv-note {
+        margin-bottom: 2pt;
+        font-size: 9.5pt;
+    }
+
+    .post-content a {
+        box-shadow: none;
+        text-decoration: none;
+        color: #111;
+    }
+
+    .post-content h2 {
+        margin: 11pt 0 5pt;
+        padding-bottom: 2pt;
+        border-bottom: 0.75pt solid #999;
+        font-size: 11pt;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .post-content h3 {
+        margin: 8pt 0 1pt;
+        font-size: 11pt;
+    }
+
+    .post-content p,
+    .post-content ul {
+        margin-bottom: 4pt;
+    }
+
+    .post-content ul {
+        padding-inline-start: 14pt;
+    }
+
+    .post-content li {
+        margin-top: 1.5pt;
+    }
+
+    .post-content h2,
+    .post-content h3,
+    .post-content h3 + p {
+        break-after: avoid;
+    }
+
+    .post-content li {
+        break-inside: avoid;
+    }
+
+    .post-content .anchor {
+        display: none;
+    }
+}

@@ -1,0 +1,16 @@
+{{- /* Top of the CV page: contact row on screen; name, role and contact row in print.
+       The site header and the page title are hidden in print (assets/css/extended/cv.css),
+       so the name and role are repeated here for the PDF. */ -}}
+<div class="cv-header">
+  <p class="cv-name">{{ .Get "name" }}</p>
+  <p class="cv-role">{{ .Get "role" }}</p>
+  <ul class="cv-contact">
+    <li>{{ .Get "location" }}</li>
+    <li><a href="mailto:{{ .Get "email" }}">{{ .Get "email" }}</a></li>
+    {{- with .Get "website" }}<li><a href="https://{{ . }}">{{ . }}</a></li>{{ end }}
+    {{- with .Get "linkedin" }}<li><a href="https://www.{{ . }}">{{ . }}</a></li>{{ end }}
+    {{- with .Get "github" }}<li><a href="https://{{ . }}">{{ . }}</a></li>{{ end }}
+  </ul>
+  {{- with .Get "note" }}<p class="cv-note">{{ . }}</p>{{ end }}
+  <button class="cv-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+</div>
