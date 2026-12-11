@@ -92,11 +92,11 @@ params:
       text: "A tool I needed and could not find, now used daily. I wrote the CAD engine, the Claude-powered drafting agent, the backend and the infrastructure it runs on."
       stack: "TypeScript · React · PostgreSQL · Kubernetes · Anthropic API"
       url: /projects/#openplan
-    - name: Aurelo
-      tagline: "A safe way to hand engineering work to AI agents"
-      text: "Agents work in isolated sandboxes and every outward action waits for my approval. Built in Go, with a security test suite that plays the attacker."
-      stack: "Go · PostgreSQL · React · Docker · Kubernetes · MCP"
-      url: /projects/#aurelo
+    - name: GoChess
+      tagline: "Chess you play over SSH, with a pixel-art board in the terminal"
+      text: "Run ssh gochess.arche.am and play Stockfish, a friend or a stranger. Your SSH key is your account. I wrote the terminal renderer, the match server and the deployment."
+      stack: "Go · Bubble Tea · SSH · SQLite · Stockfish · Kubernetes"
+      url: /projects/#gochess
 
   socialIcons:
     - name: email
