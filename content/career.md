@@ -69,7 +69,7 @@ Food-delivery company operating in 3 countries and tens of cities.
 
 ## Independent Products
 
-*2026 – Present. Designed, built and run alone, alongside a full-time role. Details on the [projects page](https://davvi.io/projects/).*
+*2024 – Present. Designed, built and run alone, alongside a full-time role. Details on the [projects page](https://davvi.io/projects/).*
 
 ### OpenPlan — [openplan.am](https://openplan.am)
 A 2D floor-plan CAD tool that runs in the browser, with an AI drafting assistant. Started from a tool I needed and could not find; people now use it daily.
@@ -80,6 +80,16 @@ A 2D floor-plan CAD tool that runs in the browser, with an AI drafting assistant
 - Run the whole service: API, PostgreSQL, sign-in, per-user key storage, usage metering, Kubernetes deployment and Terraform-managed AWS.
 
 *TypeScript, React, Fastify, PostgreSQL, Keycloak, Anthropic API, Kubernetes, Terraform, AWS, GitHub Actions*
+
+### Hospes — [hospessystems.com](https://hospessystems.com)
+QR menus, ordering and table service for restaurants and cafés. A guest scans a code and orders from their phone with nothing to install; the order appears on the kitchen screen.
+
+- Designed a modular, multi-tenant Go backend: each module owns its tables, tenancy comes from membership, and every change is audited.
+- Built real-time ordering over server-sent events and PostgreSQL notifications, with idempotent retries and staff screens that survive a dropped connection.
+- Built the guest app with no sign-in (encrypted, short-lived sessions bound to a table's QR code) and the merchant panel in three languages.
+- Run it on my Kubernetes cluster, deployed from the main branch, with error tracking, alert rules and a rehearsed database restore.
+
+*Go, PostgreSQL, React, TypeScript, OpenAPI, Keycloak, Kubernetes (k3s), Terraform, AWS, Playwright*
 
 ### Aurelo — [aurelo.arche.am](https://aurelo.arche.am)
 A self-hosted system for handing engineering work to AI agents and reviewing what they do. I use it daily to automate development across my projects.
