@@ -1,0 +1,10 @@
+{{- /* One project card: icon, name, tagline, text, stack. Used on the home page and on /projects/. */ -}}
+<a class="project-card" href="{{ printf "/projects/#%s" .id | relURL }}">
+    <span class="project-card-head">
+        <img class="project-icon" src="{{ printf "/icons/%s.svg" .id | relURL }}" alt="" width="44" height="44" loading="lazy" />
+        <span class="project-card-name">{{ .name }}</span>
+    </span>
+    <span class="project-card-tagline">{{ .tagline }}</span>
+    <span class="project-card-text">{{ .text }}</span>
+    <span class="project-card-stack">{{ .stack }}</span>
+</a>

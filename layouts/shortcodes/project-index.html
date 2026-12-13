@@ -1,0 +1,10 @@
+{{- /* Overview of every project (config.yml, params.projects): a compact row per project
+       that jumps to its section on this page. */ -}}
+<nav class="project-index" aria-label="Projects">
+    {{- range site.Params.projects }}
+    <a class="project-index-item" href="#{{ .id }}">
+        <img class="project-icon" src="{{ printf "/icons/%s.svg" .id | relURL }}" alt="" width="36" height="36" />
+        <span><strong>{{ .name }}</strong><span>{{ .tagline }}</span></span>
+    </a>
+    {{- end }}
+</nav>

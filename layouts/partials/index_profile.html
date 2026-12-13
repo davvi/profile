@@ -12,15 +12,10 @@
         <p class="profile-subtitle">{{ .subtitle | markdownify }}</p>
         {{- partial "social_icons.html" -}}
 
-        {{- with site.Params.featuredProjects }}
+        {{- with where site.Params.projects "featured" true }}
         <div class="project-cards">
             {{- range . }}
-            <a class="project-card" href="{{ .url | relURL }}">
-                <span class="project-card-name">{{ .name }}</span>
-                <span class="project-card-tagline">{{ .tagline }}</span>
-                <span class="project-card-text">{{ .text }}</span>
-                <span class="project-card-stack">{{ .stack }}</span>
-            </a>
+            {{ partial "project_card.html" . }}
             {{- end }}
         </div>
         {{- end }}

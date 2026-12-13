@@ -1,0 +1,4 @@
+{{- /* A second-level heading whose anchor has an icon in static/icons/ (the project
+       sections on /projects/) is drawn with that icon in front of it. */ -}}
+{{- $icon := printf "icons/%s.svg" .Anchor -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ if and (eq .Level 2) (fileExists (printf "static/%s" $icon)) }} class="project-heading"><img class="project-icon" src="{{ $icon | relURL }}" alt="" width="40" height="40" />{{ else }}>{{ end }}{{ .Text | safeHTML }}</h{{ .Level }}>

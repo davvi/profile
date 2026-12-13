@@ -5,6 +5,8 @@ draft: false
 
 Products I designed, built and run on my own, from the data model to the deployment pipeline, alongside a full-time job.
 
+{{< project-index >}}
+
 ## OpenPlan
 
 **2D floor-plan CAD in the browser, with an AI drafting assistant.** [openplan.am](https://openplan.am)
@@ -20,6 +22,27 @@ It started as a tool I needed and could not find, and people now use it daily. D
 - **Everything around it.** API, database schema, sign-in, per-user API key storage in a secrets vault, usage metering, landing site, and the pipelines that deploy all of it.
 
 **Stack:** TypeScript, React, Fastify, PostgreSQL, Keycloak, Anthropic API, Kubernetes, Terraform, AWS (S3, CloudFront, SES), GitHub Actions.
+
+## Hospes
+
+**QR menus, ordering and table service for restaurants and cafés.** [hospessystems.com](https://hospessystems.com)
+
+A guest scans a code on the table, reads the menu in their own language and orders from their phone, with nothing to install and no account. The order appears on the kitchen screen, and staff follow it from accepted to served. It is a revival of a proof of concept I wrote years ago, rebuilt from an empty repository as a set of modules that work alone or together. It is live and being prepared for its first pilot venues in Armenia; online payment is the next module.
+
+**What I built**
+
+- **A guest app with no sign-in.** Every QR code carries a permanent token for one table, counter or location. Scanning it opens a short-lived encrypted session bound to that place, so an order always knows where it came from and a code can be moved to another table without reprinting.
+- **Ordering in real time.** Orders reach the kitchen and waiter screens over server-sent events, fanned out between API instances through PostgreSQL notifications. Idempotency keys make a retried order harmless, and the staff screens keep working through a dropped connection.
+- **Table service.** Shared tabs per table, waiter calls, kitchen stations, printable tickets, and staff-entered reservations on a general booking engine.
+- **A merchant panel.** Menu editor with modifiers, images and three languages, QR code printing, roles per location, reports with audited exports, and a help centre.
+- **A modular, multi-tenant backend in Go.** Each module owns its tables and is reached only through its interface. Tenancy comes from membership, every change lands in an audit log, and money is stored as integer minor units per currency.
+- **Operations.** Deployed to my Kubernetes cluster from the main branch by a self-hosted runner, with error tracking, alert rules and a rehearsed database restore.
+
+**How it was built**
+
+Like Aurelo, it was built with AI agents under my direction: I wrote the plans and took the product and architecture decisions, and the work ran as waves of parallel agents, each wave followed by an integration step and an independent security review before anything reached the main branch.
+
+**Stack:** Go, PostgreSQL, React, TypeScript, Ant Design, OpenAPI, Keycloak, Kubernetes (k3s), Terraform, AWS (S3, CloudFront, SES), GitHub Actions, Playwright.
 
 ## Aurelo
 

@@ -85,18 +85,34 @@ params:
       - name: All projects
         url: /projects
 
-  # Cards on the home page (layouts/partials/index_profile.html)
-  featuredProjects:
-    - name: OpenPlan
+  # Projects: cards on the home page (featured only, layouts/partials/index_profile.html)
+  # and the overview at the top of /projects/ (all, layouts/shortcodes/project-index.html).
+  # id is the heading anchor on /projects/ and the icon file name, static/icons/<id>.svg.
+  projects:
+    - id: openplan
+      name: OpenPlan
+      featured: true
       tagline: "Floor-plan CAD in the browser, with an AI drafting assistant"
       text: "A tool I needed and could not find, now used daily. I wrote the CAD engine, the Claude-powered drafting agent, the backend and the infrastructure it runs on."
       stack: "TypeScript · React · PostgreSQL · Kubernetes · Anthropic API"
-      url: /projects/#openplan
-    - name: GoChess
+    - id: hospes
+      name: Hospes
+      featured: true
+      tagline: "QR menus, ordering and table service for restaurants and cafés"
+      text: "A guest scans a code, orders from their phone, and the order appears on the kitchen screen. I designed the modules, the multi-tenant backend and the pipeline that deploys it."
+      stack: "Go · PostgreSQL · React · TypeScript · Keycloak · Kubernetes"
+    - id: gochess
+      name: GoChess
+      featured: true
       tagline: "Chess you play over SSH, with a pixel-art board in the terminal"
       text: "Run ssh gochess.arche.am and play Stockfish, a friend or a stranger. Your SSH key is your account. I wrote the terminal renderer, the match server and the deployment."
       stack: "Go · Bubble Tea · SSH · SQLite · Stockfish · Kubernetes"
-      url: /projects/#gochess
+    - id: aurelo
+      name: Aurelo
+      featured: false
+      tagline: "A self-hosted system for handing engineering work to AI agents"
+      text: "An agent works on a task inside a sandbox and the result comes back as a pull request. Anything that reaches outside the sandbox waits for my approval."
+      stack: "Go · PostgreSQL · React · Docker · Kubernetes · MCP"
 
   socialIcons:
     - name: email
