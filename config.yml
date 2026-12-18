@@ -25,14 +25,12 @@ buildDrafts: false
 buildFuture: false
 buildExpired: false
 
-googleAnalytics: G-7WQQ0RYBMV
-
 minify:
   disableXML: true
   minifyOutput: true
 
 params:
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+  env: production # enables opengraph, twitter-cards and schema.
   description: "Davit Sargisyan: software engineer. Backend systems, infrastructure automation, and products built end to end with AI agents."
   keywords: [Software Engineer, Backend, Go, Java, DevOps, AI agents, Portfolio]
   author: Davit Sargisyan
@@ -121,10 +119,6 @@ params:
       url: "https://github.com/davvi"
     - name: linkedin
       url: "https://www.linkedin.com/in/dsargisyan/"
-
-  analytics:
-    google:
-      SiteVerificationTag: "G-7WQQ0RYBMV"
 
   cover:
     hidden: true # hide everywhere but not in structured data
